@@ -1,21 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import HomeQuotePicker from "@/components/HomeQuotePicker";
 import Icon from "@/components/Icon";
 import { homeContact } from "@/lib/homepage-content";
 import styles from "./services.module.css";
 
-const projectTypes = ["Interior painting", "Exterior painting", "Interior and exterior", "I’m not sure yet"];
+const projectTypes = [{ options: [
+  { value: "interior", label: "Interior painting" },
+  { value: "exterior", label: "Exterior painting" },
+  { value: "both", label: "Interior and exterior" },
+  { value: "unsure", label: "I’m not sure yet" },
+] }];
 
 export default function SiteVisitEnquiry() {
   const nameInput = useRef<HTMLInputElement>(null);
   const reviewHeading = useRef<HTMLHeadingElement>(null);
   const reviewText = useRef<HTMLTextAreaElement>(null);
+  const projectId = useId();
+  const [projectType, setProjectType] = useState("");
+  const [projectError, setProjectError] = useState(false);
   const [canPrepare, setCanPrepare] = useState(false);
   const [draft, setDraft] = useState("");
   const [copyStatus, setCopyStatus] = useState("");
 
-  useEffect(() => { setCanPrepare(true); }, []);
+  useEffect(() => {
+    const project = new URLSearchParams(window.location.search).get("project");
+    if (project === "interior" || project === "exterior") setProjectType(project);
+    setCanPrepare(true);
+  }, []);
 
   function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +37,7 @@ export default function SiteVisitEnquiry() {
     const name = String(fields.get("name") ?? "").trim();
     const phone = String(fields.get("phone") ?? "").trim();
     const area = String(fields.get("area") ?? "").trim();
-    const project = String(fields.get("project") ?? "");
+    const project = projectTypes[0].options.find(({ value }) => value === projectType);
     const notes = String(fields.get("notes") ?? "").trim();
     const digits = phone.replace(/\D/g, "");
 
@@ -46,7 +59,13 @@ export default function SiteVisitEnquiry() {
       }
     }
 
-    const lines = ["I’d like to enquire about a painting site visit.", "", `Name: ${name}`, `Phone: ${phone}`, `City or area: ${area}`, `Project: ${project}`];
+    if (!project) {
+      setProjectError(true);
+      document.getElementById(projectId)?.focus();
+      return;
+    }
+
+    const lines = ["I’d like to enquire about a painting site visit.", "", `Name: ${name}`, `Phone: ${phone}`, `City or area: ${area}`, `Project: ${project.label}`];
     if (notes) lines.push("", "Project notes", notes);
     setDraft(lines.join("\n"));
     requestAnimationFrame(() => reviewHeading.current?.focus());
@@ -69,6 +88,7 @@ export default function SiteVisitEnquiry() {
     <div className={styles.enquiry}>
       <form
         className={styles.enquiryForm}
+        aria-labelledby="site-visit-form-heading"
         method="post"
         hidden={Boolean(draft)}
         onSubmit={prepareEnquiry}
@@ -76,6 +96,7 @@ export default function SiteVisitEnquiry() {
           if (event.target instanceof HTMLInputElement) event.target.setCustomValidity("");
         }}
       >
+        <h3 className={`${styles.enquiryHeading} ${styles.fullWidth}`} id="site-visit-form-heading">Request a site visit</h3>
         <label>
           Your name
           <input ref={nameInput} name="name" autoComplete="name" required maxLength={100} />
@@ -88,13 +109,13 @@ export default function SiteVisitEnquiry() {
           City or area
           <input name="area" autoComplete="address-level2" required maxLength={120} />
         </label>
-        <label>
-          What needs painting?
-          <select name="project" defaultValue="" required>
-            <option value="" disabled>Choose a project type</option>
-            {projectTypes.map((type) => <option key={type}>{type}</option>)}
-          </select>
-        </label>
+        <div className={styles.projectField}>
+          <label id={projectId + "-label"} htmlFor={projectId}>What needs painting?</label>
+          <HomeQuotePicker id={projectId} value={projectType} groups={projectTypes} placeholder="Choose a project type"
+            required invalid={projectError} describedBy={projectError ? projectId + "-error" : undefined}
+            onChange={(value) => { setProjectType(value); setProjectError(false); }} />
+          {projectError && <p className={styles.fieldError} id={projectId + "-error"} role="alert">Choose a project type.</p>}
+        </div>
         <label className={styles.fullWidth}>
           <span>Project notes <span className={styles.optional}>Optional</span></span>
           <textarea name="notes" rows={3} maxLength={500} />

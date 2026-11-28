@@ -71,3 +71,9 @@ html:has(.home-site) { scroll-padding-top: calc(var(--home-header-height, 84px) 
   .home-site .immersive-hero-picture.is-leaving { animation: none; }
   .home-site .immersive-hero :is(a, button, span) { transition: none; }
 }
+
+@media (width > 1536px) {
+  .home-site :is(.site-header, .utility-bar) {
+    padding-inline: calc((100% - min(var(--wide-content-limit), calc(1367px + var(--wide-content-growth)))) / 2);
+  }
+}

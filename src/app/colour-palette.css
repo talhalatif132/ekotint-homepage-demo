@@ -49,3 +49,7 @@
   .home-site .colour-circle-note { margin-top: 19px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .home-site .colour-circle-disc { transition: none; } }
+
+@media (width > 1536px) {
+  .home-site .colour-circle-inner { width: min(89%, var(--wide-content-limit), calc(1367px + var(--wide-content-growth))); }
+}

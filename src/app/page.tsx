@@ -149,7 +149,12 @@ export default function Home() {
   const isSaved = (shade: Shade) => favorites.some((s) => s.hex.toUpperCase() === shade.hex.toUpperCase());
 
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get("colour");
+    const params = new URLSearchParams(window.location.search);
+    const surface = params.get("surface");
+    if (surface === "Interior" || surface === "Exterior" || surface === "Wood & metal") {
+      setProductFilter(surface);
+    }
+    const value = params.get("colour");
     if (!value || !/^[0-9a-f]{6}$/i.test(value)) return;
     const hex = `#${value.toUpperCase()}`;
     setSelected(knownShades.find((shade) => shade.hex === hex) || { name: "Custom colour", hex, family: "Custom", note: "Your own colour, made personal." });

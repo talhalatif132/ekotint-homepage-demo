@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HomePaintShell from "@/components/HomePaintShell";
 import Icon from "@/components/Icon";
 import { homeContact, homeTechnicalGuide } from "@/lib/homepage-content";
+import FaqTopicNav from "./FaqTopicNav";
 import styles from "./faq.module.css";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ const topics = [
   {
     id: "choosing-paint",
     title: "Choosing paint",
+    navLabel: "Choosing paint",
     questions: [
       {
         title: "Which paint should I use indoors or outdoors?",
@@ -35,6 +37,7 @@ const topics = [
   {
     id: "preparing-and-painting",
     title: "Preparation and painting",
+    navLabel: "Prep & painting",
     questions: [
       {
         title: "How much paint will I need?",
@@ -65,6 +68,7 @@ const topics = [
   {
     id: "colours-and-previews",
     title: "Colours and previews",
+    navLabel: "Colours",
     questions: [
       {
         title: "How can I preview a colour?",
@@ -87,6 +91,7 @@ const topics = [
   {
     id: "care-and-storage",
     title: "Care and storage",
+    navLabel: "Care & storage",
     questions: [
       {
         title: "Can I wash a painted wall?",
@@ -105,6 +110,7 @@ const topics = [
   {
     id: "quotes-and-support",
     title: "Quotes and support",
+    navLabel: "Quotes & support",
     questions: [
       {
         title: "How do I get a quote for my project?",
@@ -147,13 +153,8 @@ export default function FaqPage() {
             </div>
           </header>
 
-          <div className={styles.layout}>
-            <nav className={styles.topicNav} aria-label="FAQ topics">
-              <p>On this page</p>
-              <ul>
-                {topics.map((topic) => <li key={topic.id}><a href={`#${topic.id}`}>{topic.title}</a></li>)}
-              </ul>
-            </nav>
+          <div>
+            <FaqTopicNav topics={topics.map(({ id, navLabel }) => ({ id, label: navLabel }))} />
 
             <div className={styles.topics}>
               {topics.map((topic) => (
@@ -176,7 +177,7 @@ export default function FaqPage() {
           <section className={styles.support} aria-labelledby="faq-support">
             <div>
               <h2 id="faq-support">Still need help?</h2>
-              <p>Ask Ekotint about your paint or project.</p>
+              <p>Ask Ekotint about your paint or project. We’re happy to help.</p>
             </div>
             <div className={styles.supportActions}>
               <a href={homeContact.emailHref}><Icon name="mail" size={17} /> Email Ekotint</a>

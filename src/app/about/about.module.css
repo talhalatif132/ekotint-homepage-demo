@@ -209,3 +209,7 @@
     border-left: 0;
   }
 }
+
+@media (width > 1536px) {
+  .container { width: min(90%, var(--wide-content-limit), calc(1188px + var(--wide-content-growth))); }
+}

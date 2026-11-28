@@ -292,3 +292,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home-colour-studio .hcs-scene svg image[data-painted-wall], .home-paint-detail .hpd-related-card > .product-art { transition: none; }
 }
+
+@media (width > 1536px) {
+  .home-paint-detail .hpd-container { width: min(92%, var(--wide-content-limit), calc(1320px + var(--wide-content-growth))); }
+}

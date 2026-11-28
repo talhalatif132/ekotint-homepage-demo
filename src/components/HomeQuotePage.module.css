@@ -638,3 +638,7 @@
   .resultHeader { padding-block: 8px; }
   .resultBody { padding-top: 8px; }
 }
+
+@media (width > 1536px) {
+  .container { width: min(90%, var(--wide-content-limit), calc(1140px + var(--wide-content-growth))); }
+}

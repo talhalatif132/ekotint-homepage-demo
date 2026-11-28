@@ -16,11 +16,14 @@ export type QuotePickerGroup<Value extends string> = {
   options: readonly QuotePickerOption<Value>[];
 };
 
-export default function HomeQuotePicker<Value extends string>({ id, value, groups, placeholder, onChange }: {
+export default function HomeQuotePicker<Value extends string>({ id, value, groups, placeholder, required, invalid, describedBy, onChange }: {
   id: string;
   value: Value;
   groups: readonly QuotePickerGroup<Value>[];
   placeholder?: string;
+  required?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
   onChange: (value: Value) => void;
 }) {
   const [active, setActive] = useState<Value | null>(null);
@@ -121,7 +124,7 @@ export default function HomeQuotePicker<Value extends string>({ id, value, group
   }}>
     <button type="button" role="combobox" className={styles.pickerTrigger} id={id} ref={trigger}
       aria-labelledby={id + "-label " + id + "-value"} aria-expanded={open} aria-controls={menuId}
-      aria-activedescendant={activeId}
+      aria-activedescendant={activeId} aria-required={required} aria-invalid={invalid} aria-describedby={describedBy}
       onClick={() => open ? setActive(null) : openPicker()}>
       <span id={id + "-value"}>{selected?.label ?? placeholder}{selected?.detail && <small>{selected.detail}</small>}</span>
       <Icon name="chevron" size={18} />

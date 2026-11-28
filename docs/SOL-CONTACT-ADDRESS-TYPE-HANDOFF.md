@@ -1,4 +1,18 @@
-# Sol handoff — subtle address-text refinement
+# Homepage contact editorial redesign
+
+## Spacing, swatches and contact rows
+
+The user requested a 64 px visual gap above the panel and 48–64 px below it, plus a clearer decorative treatment for the swatches and more consistent right-column typography. The existing editorial reference guided the palette. The swatches now form a decorative strip next to the label. The three rows share a value style and aligned icons. The review section’s adjacent bottom padding accounts for the 10 px inside the carousel viewport. The previous legacy FAQ review supplies public contact context, while the user’s request supplies the design measurements.
+
+**Sol handoff.** Verify the gaps from the bottom of the review cards to the contact panel and from the panel to the footer. Check the swatch strip, mobile stacking, contact row wrapping and existing enquiry action. Keep local pending approval. No new business inputs are needed. Whitespace passed. Browser and build checks for this follow-up are pending.
+
+The user selected Option 2, supplied the screenshot and palette, and asked for a 300–360 px desktop treatment with two columns and mobile stacking. This follows the previously shared CEO Part 2 point 10 request for a more premium contact section and accurate contact details. No message timestamp was supplied. The screenshot directed the hierarchy, swatches and divided contact rows. The [legacy Ekotint FAQ](https://ekotintpaint.com/faq/) was rechecked for publicly listed support context. The review covered text only. The local shared contact data remains authoritative for this edit.
+
+**Sol handoff.** Check contact height and balance at 1024 and 1440 px, mobile wrapping and overflow at 320 and 390 px, the heading and CTA, phone and email destinations, the full address, and enquiry modal activation. Run isolated typecheck and build. Keep local pending approval. No new business inputs are needed.
+
+For the initial editorial design, Sol verified 315 px and 355 px desktop heights, stacking at 320 and 390 px, expected contact paths and enquiry activation. Typecheck and the 28-page export passed.
+
+## Earlier address-text refinement
 
 14 November 2026, Asia/Karachi. Local preview 3023; leave unrelated 3000 untouched. Astra implements; Sol handles focused validation/build. No push or deployment.
 

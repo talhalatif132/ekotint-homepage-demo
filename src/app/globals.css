@@ -37,3 +37,17 @@
 
 @media(max-width:600px){.hero-copy h1{font-size:clamp(44px,14.3vw,58px)}.hero-copy h1>span{white-space:nowrap}.coating-can>.product-art{height:164px}}
 @media(max-width:370px){.coating-can>.product-art{height:145px}}
+
+@media (width > 1536px) {
+  /* Grow each existing container to a shared limit on wide displays. */
+  :root {
+    --wide-content-growth: calc(100vw - 1536px);
+    --wide-content-limit: clamp(1520px, calc(1040px + 25vw), 1680px);
+  }
+
+  .home-site .section {
+    width: min(var(--wide-content-limit), calc(1367px + var(--wide-content-growth)));
+    max-width: none;
+    padding-inline: 0;
+  }
+}

@@ -414,10 +414,12 @@
 
 .directoryList {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px 12px;
   margin: 4px 0 18px;
   padding: 0;
+  background: #faf7fa;
   list-style: none;
 }
 
@@ -425,98 +427,174 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 16px;
-  padding: clamp(16px, 1.45vw, 22px);
-  border: 1px solid #e4d9e8;
+  padding: 20px 16px 16px;
+  border: 1px solid #e2d6e7;
   border-radius: 12px;
-  background: var(--paper);
-  box-shadow: 0 2px 5px #30223808;
+  background: linear-gradient(#a58ab4 0 3px, #fff 3px) padding-box;
+  font-family: var(--body);
   overflow-wrap: anywhere;
+  transition: border-color 200ms ease, transform 200ms ease;
+}
+
+.directoryCardDetails {
+  display: grid;
+  align-content: start;
+  gap: 12px;
 }
 
 .directoryCardHeading {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .directoryPin {
   display: grid;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  flex: none;
   place-items: center;
-  border-radius: 8px;
-  background: var(--brand-soft);
-  color: var(--brand-text);
+  border-radius: 50%;
+  background: #f1e9f5;
+  color: #886398;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.directoryArea {
+  margin-bottom: 6px;
+  color: #886398;
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .directoryLocation h2 {
-  color: #302238;
-  font-size: 1.0625rem;
-  font-weight: 750;
-  letter-spacing: -0.015em;
+  color: #38263f;
+  font-size: 1rem;
+  font-weight: 600;
   line-height: 1.3;
 }
 
 .directoryLocation address {
-  margin-top: 10px;
-  color: #57485e;
-  font-size: 0.875rem;
+  display: -webkit-box;
+  margin-top: 12px;
+  overflow: hidden;
+  color: #74627d;
+  font-size: .875rem;
   font-style: normal;
-  line-height: 1.55;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.directoryContactBlock {
+  padding-top: 14px;
+  border-top: 1px solid #e9dfed;
+}
+
+.directoryContact {
+  padding-bottom: 8px;
+  color: #74627d;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.directoryContact strong {
+  margin-inline-start: 4px;
+  color: #38263f;
+  font-weight: 600;
 }
 
 .directoryCardActions {
+  display: grid;
+  gap: 12px;
   margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid #efe8f1;
-}
-
-.directoryCardActions .dealerContact {
-  margin: 0;
 }
 
 .directoryPhones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 13px;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+}
+
+@supports (grid-template-rows: subgrid) {
+  /* Share the phone list and directions tracks within each visual row. */
+  .directoryCard {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+
+  .directoryCardActions {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
 }
 
 .directoryPhones a,
 .directoryDirections {
-  display: flex;
-  min-height: 44px;
   align-items: center;
-  color: var(--brand-text);
-  font-size: 0.8125rem;
-  font-weight: 700;
+  color: #543663;
+  font-size: .875rem;
+  line-height: 1.45;
 }
 
 .directoryPhones a {
-  gap: 6px;
-  text-decoration: underline;
-  text-decoration-color: #ad96b8;
-  text-underline-offset: 3px;
+  display: flex;
+  gap: 8px;
+  padding-block: 2px;
+  font-weight: 500;
   white-space: nowrap;
 }
 
-.directoryPhones a:hover { text-decoration-color: currentColor; }
+.directoryPhones a svg { color: #886398; }
+.directoryPhones a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .directoryDirections {
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px;
-  padding-inline: 12px;
-  border-radius: 6px;
-  background: var(--brand-soft);
+  padding: 14.5px 12px;
+  border-radius: 8px;
+  background: #f1e9f5;
+  font-weight: 600;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-.directoryDirections:hover { background: #e9dff0; }
+.directoryDirections:hover { background: #543663; color: #fff; }
 
 .directoryPhones a:focus-visible,
 .directoryDirections:focus-visible {
-  outline: 2px solid var(--brand-text);
+  outline: 2px solid #543663;
   outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .directoryCard:hover {
+    border-color: #a58ab4;
+    transform: translateY(-2px);
+  }
+
+  .directoryCard:hover .directoryPin { background: #543663; color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .directoryCard, .directoryPin, .directoryDirections { transition: none; }
+  .directoryCard:hover { transform: none; }
+}
+
+@media (min-width: 601px) {
+  .directoryList { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .directoryList { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1440px) {
+  .directoryList { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
@@ -526,4 +604,8 @@
   .directorySearch { grid-template-columns: minmax(0, 1fr); }
   .directorySearch label { margin-bottom: 6px; }
   .searchStatus { grid-column: 1; }
+}
+
+@media (width > 1536px) {
+  .container { width: min(92%, var(--wide-content-limit), calc(1360px + var(--wide-content-growth))); }
 }

@@ -243,3 +243,7 @@
   .current-product-site .current-product-navigation { column-gap: 2px; }
   .current-product-site .current-product-navigation > a { font-size: 11px; }
 }
+
+@media (width > 1536px) {
+  .current-product-site :is(.current-product-utility-inner, .current-product-header-inner, .current-product-footer-inner) { width: min(89%, var(--wide-content-limit), calc(1367px + var(--wide-content-growth))); }
+}

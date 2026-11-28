@@ -1,5 +1,107 @@
 # Ekotint Paints — shared project handover
 
+**Latest Vercel production release, 28 November 2026.** The user approved Home, FAQ and Showroom, explicitly excluded About, and retained the About Ekotint link under Discover. Deployment `dpl_6vs5RiP6v1DNM2nhiKzJZtTH9Wnz` is READY in the existing project. The artifact preserved 273 files from production deployment `dpl_BYXtBZvY5xQnczV3B1mRxSaZCq8V` byte for byte, including the live Services, quote and product pages. Sol passed typecheck and the isolated build. Public verification matched all 21 published pages to the artifact, confirmed the Discover link on all three updated pages and confirmed About and the catalogue return 404. Future releases require fresh approval. [Production](https://ekotint-paints-demo.vercel.app/) · [Deployment](https://vercel.com/talha-1d53/ekotint-paints-demo/6vs5RiP6v1DNM2nhiKzJZtTH9Wnz)
+
+**Local Showroom directory, 28 November 2026.** The user requested that the dealer list open by default. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Local Showroom follow-up, 28 November 2026.** The user added Saify Bader to the last desktop row and shortened two dealer contact names. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Local Showroom dealer cards, 28 November 2026.** The user approved the first row, asked to trim longer addresses to two visible lines, and moved Bismillah shop 2, Saify Tauheed and Paint Station to the last desktop row. Chrome confirmed the last-row order and address limit at 1440 px. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Local FAQ icon navigation, 28 November 2026.** The user supplied a compact sticky-bar reference to distinguish FAQ categories from the main header. The bar now uses five 16 px Lucide icons, a lavender surface and a single horizontally scrollable row on phones. See [the FAQ handoff](SOL-FAQ-HANDOFF.md).
+
+**Local footer Showroom placement, 28 November 2026.** The user asked to put Showroom under Discover. The existing Showroom link now appears in that group. See [the footer handoff](SOL-FOOTER-DESIGN-HANDOFF.md).
+
+**Local wide-screen containers.** The user reviewed 1536, 1920 and 2560 px displays and asked for more width on larger screens. Above 1536 px, the main containers grow toward 1520 px at 1920 and 1680 px at 2560. The wide homepage aligns the testimonial content, contact panel and footer contents, while the footer background spans the viewport. See [the wide-screen handoff](SOL-WIDE-SCREEN-HANDOFF.md).
+
+**Local contact spacing and hierarchy.** The user requested a smaller gap above Contact, more space before the footer, decorative swatches above the heading and consistent contact rows. See [the contact handoff](SOL-CONTACT-ADDRESS-TYPE-HANDOFF.md).
+
+**Local editorial homepage contact.** The user selected Option 2 and supplied its layout, wording and colours. The homepage contact section now uses an off-white panel, italic plum heading, five decorative swatches and three contact rows. See [the contact handoff](SOL-CONTACT-ADDRESS-TYPE-HANDOFF.md).
+
+**Local footer and FAQ support refinements.** The user approved the compact footer and requested lavender column headings, a single plum FAQ support card and a 48–64 px gap before the footer. See [the footer handoff](SOL-FOOTER-DESIGN-HANDOFF.md).
+
+**Local compact shared footer.** The user requested a full-width, four-column desktop footer with a compact project action and a 3 px brand gradient. The shared footer restores the supplied logo artwork and retains the existing destinations and contact actions. See [the footer handoff](SOL-FOOTER-DESIGN-HANDOFF.md).
+
+**Local shared footer redesign, 27 November 2026.** The user supplied a dark rounded footer reference. The shared footer now places branding and contact first, followed by four navigation groups and a bottom row. See [the footer handoff](SOL-FOOTER-DESIGN-HANDOFF.md).
+
+**Local FAQ support width.** The user showed the narrowed support panel and asked it to cover its previous area. Its outer edges now align with the FAQ questions. See [the FAQ handoff](SOL-FAQ-HANDOFF.md).
+
+**Local FAQ support proportions.** The user supplied a second support-panel reference and asked to match its more compact layout. The panel now has less inset padding, smaller type and more compact desktop alignment. See [the FAQ handoff](SOL-FAQ-HANDOFF.md).
+
+**Local FAQ scroll tracking and support panel, 27 November 2026.** The user asked for the five topic links to follow the section in view and supplied a support-panel reference. The topic row stays visible through the questions and updates in both scroll directions. The support panel has an inset plum background and roomier contact buttons. See [the FAQ handoff](SOL-FAQ-HANDOFF.md).
+
+**Local FAQ topic navigation, 27 November 2026.** The user relayed that the CEO disliked the boxed “On this page” sidebar and approved a sketch of a slim horizontal topic row. The five links jump to their sections and wrap on phones. The questions use the full content column. See [the FAQ handoff](SOL-FAQ-HANDOFF.md).
+
+**Local Services process update, 26 November 2026.** The user approved adding Masking and covering first under **During painting**. They requested three cards under **After painting** and delegated the choice of handover card. The tab now shows Cleanup, Project handover and After-sales support. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services Wood & metal link, 26 November 2026.** The user asked for the last Services card to behave like Interior and Exterior. It now opens the homepage’s paint section with **Wood & metal** selected in a new tab. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services process tabs, 26 November 2026.** In response to the user’s Asian Paints process screenshots and request for the other two stages, **How it works** now shows Before, During and After painting one at a time. Original copy and five new Ekotint illustrations describe preparation, application, finish checks, cleanup and the final walkthrough. Keep this for local review. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services heading, 26 November 2026.** The heading above the four cards now reads **Our services**, as requested. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services category links, 26 November 2026.** Interior and Exterior cards now open the matching homepage paint category in a new tab. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services card links, 26 November 2026.** The user asked to remove the visit text on the Interior and Exterior cards and open each photo and arrow in a new tab. All four cards use native new-tab links. The painting destinations preselect the project in the new tab. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services photo grid, 26 November 2026.** After seeing the mixed photo sizes, the user supplied an Asian Paints reference and asked for a more consistent treatment. **Painting & coatings** now presents Interior, Exterior, Roof coatings and Wood & metal finishes as four equal portrait cards. The preview remains local. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services Option 1, 26 November 2026.** After seeing the earlier layout, the user chose two matched Interior and Exterior photo features and a slim, borderless Coating products row. The current preview uses this layout, with side thumbnails for Eko Shade and Eko Gleam and the visit form below the process. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Services layout update, 26 November 2026.** The user approved retaining the large Interior and Exterior rows, adding two compact product cards, and moving consultation information beside the site-visit form. **Explore more finishes** links to Eko Shade and Eko Gleam. On-site application for those coatings still requires Ekotint’s confirmation. See [the Services handoff](SOL-SERVICES-HANDOFF.md).
+
+**Local Painting Services page, 24 November 2026.** After the legacy Services review and approach approval, built `/services/` with an illustrative painter hero, service scope, five-step process and site-visit enquiry. The enquiry prepares an email draft with review, copy and edit actions. Paint cost estimation uses the existing route. The references, review and remaining business inputs are in [the Services handoff](SOL-SERVICES-HANDOFF.md). The user’s Showroom-only production release remains the latest publication.
+
+**LATEST VERIFIED VERCEL RELEASE — 24 November 2026.** The user requested “deploy this on vercel” and limited approval to “only showroom page,” with About excluded. The existing Vercel project is READY in production at [Showroom](https://ekotint-paints-demo.vercel.app/showroom/), deployment `dpl_Hze68choPXotTp3uSYLEXdEtwYEg`. The artifact adds the Showroom route and its assets to the verified 21 November release. The 19 previous public HTML pages match the previous artifact byte for byte. About and the four excluded legacy catalogue routes return 404. Sol passed the isolated typecheck and production build and verified the live map, 20 pins, directory layout and search at 1440 and 390 px. Other local changes, including About navigation, remain in the workspace. Future publication requires fresh approval. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom directory redesign, 24 November 2026.** The user relayed the CEO’s feedback on the boxed grid and asked to keep the individual cards. The refreshed cards use clearer dealer headings, a grouped contact area and a consistent full-width directions action at the bottom. The references, validation and local-review instructions are in [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom contact names, 24 November 2026.** The user showed the legacy Saadi popup and asked to add its contact-person field. The local map popups and directory cards now show the named contacts from 19 legacy dealer records. Saify Bader’s legacy contact field repeats its store name. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom search styling, 24 November 2026.** The user asked for a sharper search field. The revised control has a clearer border, a lilac section for the search icon, a visible focus ring and a clear action when text is entered. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom search label, 24 November 2026.** The user asked for the label to the left of the search field. On desktop it now sits beside the right-aligned field. On phones it sits above the full-width field. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom directory search, 24 November 2026.** The user approved a compact search field above the expanded 20-dealer directory and requested it on the right. It aligns with the card grid’s right edge and filters the cards by area or dealer name as visitors type. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom full hover card, 24 November 2026.** The user contrasted the phone tooltip with the full dealer card and asked for the full card on hover. The locator now shows the same dealer name, address, call links and directions on hover. The hover card fits around the pin and stays open as the pointer moves onto it. Click and tap continue to select a pin and pan into view where needed. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom pin selection and hover, 24 November 2026.** The user asked what **Show all dealers** does and requested more map space around selected edge pins, especially below low pins. Selecting a dealer now pans to fit the pin and its popup together. Hovering displays the dealer’s published phone numbers. **Show all dealers** fits all 20 pins again. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md).
+
+**Showroom heading and dealer cards, 24 November 2026.** The introduction follows the wording in the user’s legacy heading reference. Each directory card places **Get directions** on its own line at the bottom so links align across a row of cards. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md) for the reference and focused verification.
+
+**Local Showroom map, 24 November 2026.** The user showed the rendered legacy dealer map and approved the map-first rebuild after reviewing the plan. Chrome and the old page’s public dealer feed confirmed 20 pins. The local `/showroom/` uses those records in an interactive Karachi map with mobile sizing, dealer details, call and Google Maps directions links, zoom, fullscreen and a compact directory. The preview uses Leaflet and OpenStreetMap tiles because the legacy Google Maps setup reported an API project error. Sol passed browser checks for all 20 pins and six viewport sizes. Typecheck and the 27-page static build passed, with a Next.js upgrade reminder on the successful build retry. Confirm the dealer records with Ekotint before publishing. See [the Showroom handoff](SOL-SHOWROOM-HANDOFF.md) for provenance, validation and publication conditions.
+
+**About visual refinement, 24 November 2026.** The user rated the plain company profile 3/10 and clarified that Dream Drivers was a general reference. The local page now has a two-column company introduction, paired mission and vision and a distinct CEO letter, with the opening banner retained. Draft company and leadership wording still requires confirmation. Sol passed the build, types and focused Chrome checks at five widths. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**Current local About redesign, 24 November 2026.** The CEO rejected the previous product-led body and requested company background, founding purpose, mission and vision. The user asked to proceed now with a simple design and a CEO message. After reviewing Brighto, Diamond and Benjamin Moore, retained the opening banner and replaced the rest of the About body with a plain company profile. Founding purpose, mission, vision and the CEO message are marked as proposed copy for approval. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md) for sources and validation. Local review only.
+
+**About side margins.** Widened the About content gradually above a 1440 px viewport, capped at 1320 px, after the user flagged the side margins on larger laptops. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About section gap.** Reduced the space between the story card and the paint-series heading by 3 px per the user’s screenshot. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About catalogue link.** “Browse paints and coatings” now follows Eko Shade and closes the About page’s range overview. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About series spacing.** Added 4 px between the paint-series introduction and the cards at the user’s request. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About typography review.** The series introduction now uses natural word spacing within its right-aligned desktop block. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About series alignment follow-up.** The short series description sits farther right on wide screens with two equal-width lines, following the user's latest screenshot. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About series alignment.** Moved the desktop paint-series description 32 px to the right per the user's screenshot. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About series introduction.** Shortened the copy and balanced its line breaks after the user flagged the uneven paragraph. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About text contrast.** The breadcrumb and paint-series introduction use darker plum and medium weight, following the user's screenshots. See [the About handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**About paint series, 24 November 2026.** The user questioned the three equal range cards. The local page now groups Premium and Assez as two paint series and shows Eko Shade separately as an exterior roof coating. See [the About page handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**Our story landing position, 24 November 2026.** The user’s second screenshot shows the same About story card higher beneath the sticky header. The local preview reduces the story’s anchor scroll margin by 56 CSS pixels. See [the About page handoff](SOL-ABOUT-PAGE-HANDOFF.md) for reference and verification details.
+
+**Expanded About content, 24 November 2026.** The user found the first page too simple and asked for fuller company writing. The local page now opens with The Perfect Chemistry and a link to a three-paragraph company story before the range cards. The story covers the Karachi manufacturer, surface preparation and finish choices, and how customers can assess a physical colour sample. Reference review and validation are in [the About page handoff](SOL-ABOUT-PAGE-HANDOFF.md).
+
+**Local About Ekotint page, 24 November 2026.** After FAQ and the estimator, the user approved a standalone About page, requested a review of the old site and other design references, and asked for the same level of polish as the other pages. The new `/about/` introduces the Karachi manufacturer and its ASDA Chemical attribution, shows the Premium and Assez series and Eko Shade with client packaging, explains how to ask about a custom colour, and links to the estimator and contact. About is available through the homepage menus and shared navigation. The hidden manufacturer block stays off the homepage. Sources, claims, pending company materials and local validation are recorded in [the About page handoff](SOL-ABOUT-PAGE-HANDOFF.md). Publication requires fresh approval after review.
+
 **LATEST VERIFIED VERCEL RELEASE — 21 November 2026:** user instructed “plz deploy the code on vercel”; approval fulfilled. https://ekotint-paints-demo.vercel.app is READY/production, deployment `dpl_2z2t5aMtHJY3gnsfbUziwPxJauT8`. Current working tree includes homepage,16currentproductpages,estimator and FAQ. Typecheck/whitespace/build25pages passed; filtered19contentpages200,4legacyroutes404,5assets200,index/follow allowed. Home/quote/FAQ HTML matches artifact exactly. Local and live Chrome passed10Lprefill/samplePKR28,500,1/2coatcoverage with unchanged cost,390/320fit,FAQdisclosure,productload,noJSerrors. No full cart/slider/cross-browser repeat. Exact fingerprints/evidence: `RELEASE-QA-2026-11-21.md` / `VERCEL-PUBLICATION-2026-11-21.md`. No application edits or GitHub/Sites push; existing project/team retained. Future changes need fresh publication approval. Earlier local-only/pending notes below are historical for this included release.
 
 **Current local quote banner, 18 November.** Following the user’s 19:37 screenshot, the estimator banner shows three equal photos labelled Interior, Exterior and Roof on desktop and tablet. It uses existing Ekotint imagery with crops chosen for each scene. The phone layout keeps the calculator near the top. The build and focused browser review passed. See `SOL-QUOTE-PAGE-HANDOFF.md`.

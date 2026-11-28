@@ -5,6 +5,12 @@ import Icon from "@/components/Icon";
 import { getDealerDirectionsHref, getDealerPhoneHref, showroomDealers } from "./dealers";
 import styles from "./showroom.module.css";
 
+// Keep the four selected dealers together at the end of the directory.
+const lastRowDealerIds = [13076, 13071, 13046, 13062];
+const directoryDealers = [...showroomDealers].sort(
+  (first, second) => lastRowDealerIds.indexOf(first.id) - lastRowDealerIds.indexOf(second.id),
+);
+
 function normaliseSearch(value: string) {
   return value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -14,10 +20,10 @@ export default function DealerDirectory() {
   const searchInput = useRef<HTMLInputElement>(null);
   const search = normaliseSearch(query);
   const terms = search.split(" ");
-  const dealers = search ? showroomDealers.filter((dealer) => {
-    const text = normaliseSearch(`${dealer.name} ${dealer.address}`);
+  const dealers = search ? directoryDealers.filter((dealer) => {
+    const text = normaliseSearch(`${dealer.name} ${dealer.address} ${dealer.area}`);
     return terms.every((term) => text.includes(term));
-  }) : showroomDealers;
+  }) : directoryDealers;
 
   let resultMessage = "";
   if (search) {
@@ -27,7 +33,7 @@ export default function DealerDirectory() {
   }
 
   return (
-    <details className={styles.directory} suppressHydrationWarning>
+    <details className={styles.directory} open suppressHydrationWarning>
       <summary id="dealer-list">
         Browse all {showroomDealers.length} Karachi dealers
         <Icon name="chevron" size={20} />
@@ -67,30 +73,37 @@ export default function DealerDirectory() {
         <ul className={styles.directoryList} role="list">
           {dealers.map((dealer) => (
             <li className={styles.directoryCard} key={dealer.id}>
-              <div className={styles.directoryLocation}>
-                <div className={styles.directoryCardHeading}>
-                  <span className={styles.directoryPin}><Icon name="pin" size={18} /></span>
-                  <h2>{dealer.name}</h2>
+              <div className={styles.directoryCardDetails}>
+                <div className={styles.directoryLocation}>
+                  <div className={styles.directoryCardHeading}>
+                    <span className={styles.directoryPin} aria-hidden="true"><Icon name="pin" size={18} strokeWidth={1.8} /></span>
+                    <div>
+                      <p className={styles.directoryArea}>{dealer.area} · Karachi</p>
+                      <h2>{dealer.name}</h2>
+                    </div>
+                  </div>
+                  <address title={dealer.address}>{dealer.address}</address>
                 </div>
-                <address>{dealer.address}</address>
+                <div className={styles.directoryContactBlock}>
+                  {dealer.contactName && (
+                    <p className={styles.directoryContact}>
+                      Contact person <strong>{dealer.contactName}</strong>
+                    </p>
+                  )}
+                </div>
               </div>
               <div className={styles.directoryCardActions}>
-                {dealer.contactName && (
-                  <dl className={styles.dealerContact}>
-                    <dt>Contact person</dt>
-                    <dd>{dealer.contactName}</dd>
-                  </dl>
-                )}
                 <div className={styles.directoryPhones}>
                   {dealer.phones.map((phone) => (
                     <a key={phone} href={getDealerPhoneHref(phone)} aria-label={`Call ${dealer.name} at ${phone}`}>
-                      <Icon name="phone" size={14} />
+                      <Icon name="phone" size={14} strokeWidth={1.65} />
                       {phone}
                     </a>
                   ))}
                 </div>
                 <a className={styles.directoryDirections} href={getDealerDirectionsHref(dealer)} aria-label={`Get directions to ${dealer.name}`}>
-                  Get directions <Icon name="arrow" size={16} />
+                  <span>Get directions</span>
+                  <Icon name="arrow" size={12} strokeWidth={1.65} />
                 </a>
               </div>
             </li>

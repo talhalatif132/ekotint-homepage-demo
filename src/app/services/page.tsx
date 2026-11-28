@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import HomePaintShell from "@/components/HomePaintShell";
 import Icon from "@/components/Icon";
 import { homeContact } from "@/lib/homepage-content";
+import PaintingProcess from "./PaintingProcess";
 import SiteVisitEnquiry from "./SiteVisitEnquiry";
 import styles from "./services.module.css";
 
@@ -10,66 +11,55 @@ export const metadata: Metadata = {
   description: "Explore Ekotint’s painting services, from on-site assessment and colour advice to surface preparation, application and final inspection.",
 };
 
-const serviceScope = [
+const serviceOptions: ReadonlyArray<{
+  id: string;
+  projectType?: "interior" | "exterior";
+  title: string;
+  image: string;
+  width: number;
+  height: number;
+  href: string;
+  action?: string;
+}> = [
   {
-    icon: "spark",
-    title: "Colour and finish advice",
-    description: "Find colours and finishes that work with the light in your space and how you use it.",
+    id: "interior-painting",
+    projectType: "interior",
+    title: "Interior painting",
+    image: "/images/hero-wide-lavender-bedroom-v1.webp",
+    width: 1672,
+    height: 941,
+    href: "/?surface=Interior#paints",
+    action: "View interior paints",
   },
   {
-    icon: "layers",
-    title: "Surface preparation and paint supply",
-    description: "Ekotint assesses the surface and agrees with you on the preparation and products to include in your quote.",
+    id: "exterior-painting",
+    projectType: "exterior",
+    title: "Exterior painting",
+    image: "/images/hero-exterior-lavender-courtyard-v4.webp",
+    width: 1672,
+    height: 941,
+    href: "/?surface=Exterior#paints",
+    action: "View exterior paints",
   },
   {
-    icon: "check",
-    title: "Painting, cleanup and inspection",
-    description: "The team applies the paint, tidies the work area and walks you through the finished work.",
-  },
-] as const;
-
-const paintingSteps = [
-  {
-    title: "Request a visit",
-    description: "Tell us where you are and what you’d like painted.",
-    image: "/images/services/step-01-consultation.webp",
-    scene: "consultation",
-    width: 768,
-    height: 512,
+    id: "additional-finishes",
+    title: "Roof coatings",
+    image: "/images/services/roof-coatings.webp",
+    width: 840,
+    height: 1050,
+    href: "/products/eko-shade/",
+    action: "View Eko Shade",
   },
   {
-    title: "Assess the site",
-    description: "The team checks the surfaces, their condition and the light.",
-    image: "/images/services/step-02-site-assessment.webp",
-    scene: "assessment",
-    width: 768,
-    height: 512,
+    id: "wood-and-metal-finishes",
+    title: "Wood & metal finishes",
+    image: "/images/services/wood-and-metal-finishes.webp",
+    width: 840,
+    height: 1050,
+    href: "/?surface=Wood%20%26%20metal#paints",
+    action: "View wood & metal finishes",
   },
-  {
-    title: "Choose your finish",
-    description: "Choose colours, paints and finishes with the team.",
-    image: "/images/services/step-03-colour-selection.webp",
-    scene: "colour",
-    width: 768,
-    height: 512,
-  },
-  {
-    title: "Review your quote",
-    description: "Approve the work, price and timeline before painting starts.",
-    image: "/images/services/step-01-consultation.webp",
-    scene: "quote-detail",
-    width: 768,
-    height: 512,
-  },
-  {
-    title: "Paint and inspect",
-    description: "Walk through the finished work with the team after cleanup.",
-    image: "/images/hero-purple-room.webp",
-    scene: "finished-room",
-    width: 1536,
-    height: 1024,
-  },
-] as const;
+];
 
 export default function ServicesPage() {
   return (
@@ -102,33 +92,28 @@ export default function ServicesPage() {
             />
           </header>
 
-          <section className={styles.scope} aria-labelledby="services-scope">
-            <div className={styles.scopeCopy}>
-              <p className={styles.eyebrow}>Interior and exterior</p>
-              <h2 id="services-scope">What’s included</h2>
-              <ul className={styles.scopeList} role="list">
-                {serviceScope.map(({ icon, title, description }) => (
-                  <li key={title}>
-                    <span className={styles.scopeIcon}><Icon name={icon} size={20} /></span>
+          <section className={styles.scope} id="painting-services" aria-labelledby="services-scope">
+            <div className={styles.scopeHeading}>
+              <h2 id="services-scope">Our services</h2>
+              <p>Plan an interior or exterior painting visit, or explore products for roofs, wood and metal.</p>
+            </div>
+            <div className={styles.serviceGrid}>
+              {serviceOptions.map(({ id, projectType, title, image, width, height, href, action }) => (
+                <a className={styles.serviceCard} key={id} id={id} href={href} target="_blank" rel="noopener" data-visit-project={projectType}>
+                  <div className={styles.serviceImage}>
+                    <img src={image} alt="" width={width} height={height} loading="lazy" decoding="async" />
+                  </div>
+                  <div className={styles.serviceCopy}>
                     <div>
                       <h3>{title}</h3>
-                      <p>{description}</p>
+                      {action && <span className={styles.serviceAction}>{action}</span>}
                     </div>
-                  </li>
-                ))}
-              </ul>
+                    <span className={styles.serviceArrow}><Icon name="arrow" size={16} /></span>
+                  </div>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
-            <figure className={styles.scopeImage}>
-              <img
-                src="/images/hero-exterior-lavender-courtyard-v4.webp"
-                alt="Soft lavender exterior walls around a sunlit courtyard."
-                width={1672}
-                height={941}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Exterior inspiration</figcaption>
-            </figure>
           </section>
         </div>
 
@@ -136,31 +121,28 @@ export default function ServicesPage() {
           <div className={styles.container}>
             <div className={styles.processHeader}>
               <h2 id="services-process">How it works</h2>
-              <p>Five steps from your first enquiry to the final walkthrough.</p>
+              <p>See what to expect from your first site visit through to project handover and after-sales support.</p>
             </div>
-            <ol className={styles.steps} role="list">
-              {paintingSteps.map(({ title, description, image, scene, width, height }, index) => (
-                <li key={title} className={styles.step}>
-                  <div className={styles.stepImage} data-scene={scene}>
-                    <img src={image} alt="" width={width} height={height} loading="lazy" decoding="async" />
-                  </div>
-                  <div className={styles.stepCopy}>
-                    <span className={styles.stepNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <h3>{title}</h3>
-                    <p>{description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <PaintingProcess />
           </div>
         </section>
 
         <div className={styles.container}>
           <section className={styles.visit} id="site-visit" aria-labelledby="site-visit-heading">
             <div className={styles.visitIntro}>
-              <p className={styles.eyebrow}>Plan your project</p>
-              <h2 id="site-visit-heading">Request a site visit</h2>
-              <p className={styles.visitDescription}>Tell us what needs painting and where. Ekotint can confirm whether a visit is available and discuss what to expect.</p>
+              <h2 id="site-visit-heading">On-site paint consultation</h2>
+              <div className={styles.consultationImage}>
+                <img
+                  src="/images/services/on-site-consultation.webp"
+                  alt="A paint consultant and homeowner compare paint samples in a sunlit room."
+                  width={1440}
+                  height={810}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p className={styles.visitDescription}>During the visit, the team checks the condition of your surfaces and how the light falls in your space.</p>
+              <p className={styles.visitDescription}>You’ll get colour, finish and product recommendations, followed by a detailed quote and proposed timeline to review.</p>
               <div className={styles.callBlock}>
                 <p>Prefer to talk it through?</p>
                 <a className={styles.callLink} href={homeContact.phoneHref} aria-label={`Call Ekotint at ${homeContact.phone}`}>
