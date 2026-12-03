@@ -23,6 +23,15 @@ type SavedColour = { name: string; hex: string };
 
 export function CatalogueShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  if (pathname === "/products/" || pathname === "/products") {
+    return children;
+  }
+  const detailId = /^\/products\/([^/]+)\/?$/.exec(pathname)?.[1];
+  if (homePaints.some((paint) => paint.id === detailId)) return <HomePaintShell>{children}</HomePaintShell>;
+  return <LegacyCatalogueShell>{children}</LegacyCatalogueShell>;
+}
+
+function LegacyCatalogueShell({ children }: { children: React.ReactNode }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [colours, setColours] = useState<SavedColour[]>([]);
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -89,9 +98,6 @@ export function CatalogueShell({ children }: { children: React.ReactNode }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   const matches = catalogue.filter((p) => `${p.name} ${p.use} ${p.finish} ${collectionName(p.collection)}`.toLowerCase().includes(search.trim().toLowerCase()));
-
-  const detailId = /^\/products\/([^/]+)\/?$/.exec(pathname)?.[1];
-  if (homePaints.some((paint) => paint.id === detailId)) return <HomePaintShell>{children}</HomePaintShell>;
 
   return <IdeasContext.Provider value={{ saved, toggle, plan, notify: setToast }}>
     <div className="paint-site">

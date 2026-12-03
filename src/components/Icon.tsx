@@ -1,6 +1,12 @@
-export type IconName = "arrow" | "search" | "heart" | "menu" | "close" | "check" | "plus" | "minus" | "sun" | "home" | "layers" | "spark" | "download" | "upload" | "pause" | "play" | "chevron" | "filter" | "zoom" | "grid" | "back" | "phone" | "pin" | "document" | "mail" | "bag" | "fullscreen";
+export type IconName = "arrow" | "search" | "heart" | "menu" | "close" | "check" | "plus" | "minus" | "sun" | "home" | "layers" | "spark" | "download" | "upload" | "pause" | "play" | "chevron" | "filter" | "zoom" | "grid" | "list" | "back" | "phone" | "pin" | "document" | "mail" | "bag" | "fullscreen" | "roller" | "brush" | "roof" | "headset" | "calculator" | "exterior";
 export default function Icon({ name, size = 22, ...props }: { name: IconName; size?: number } & React.SVGProps<SVGSVGElement>) {
   const paths: Record<IconName, React.ReactNode> = {
+    roller: <><rect x="3" y="3" width="15" height="6" rx="1.5" /><path d="M18 6h2a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7a1 1 0 0 0-1 1v2" /><rect x="10" y="15" width="4" height="6" rx="1" /></>,
+    brush: <><path d="m9 14 9-10a2 2 0 0 1 3 2.7L12 17M9 14l3 3c0 3-3 4-8 4 1-1 1.5-2.3 1.5-3.5A3.5 3.5 0 0 1 9 14Z" /></>,
+    roof: <path d="m2 15 7-7 5 5m-8 5 6-6 6 6m-3-8 2-2 5 5" />,
+    headset: <><path d="M3 13v-2a9 9 0 0 1 18 0v4a5 5 0 0 1-5 5h-4" /><rect x="2" y="11" width="4" height="6" rx="1.5" /><rect x="18" y="11" width="4" height="6" rx="1.5" /></>,
+    calculator: <><rect x="5" y="2.5" width="14" height="19" rx="2" /><path d="M8 6h8v4H8zM8 14h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1" /></>,
+    exterior: <><path d="m2 10 10-7 10 7M4.5 8.5V21h15V8.5M17 6V3.5h3V8" /><rect x="9" y="11" width="6" height="6" rx=".7" /></>,
     fullscreen: <path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5" />,
     bag: <><path d="M5 7h14l1 14H4L5 7Z" /><path d="M9 8V5a3 3 0 0 1 6 0v3" /></>,
     mail: <><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3 6 9 7 9-7" /></>,
@@ -10,6 +16,7 @@ export default function Icon({ name, size = 22, ...props }: { name: IconName; si
     filter: <><path d="M4 7h16M4 17h16" /><circle cx="8" cy="7" r="2" fill="white" /><circle cx="16" cy="17" r="2" fill="white" /></>,
     zoom: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6" /></>,
     grid: <><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /></>,
+    list: <path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1" />,
     back: <path d="M20 12H4m7-7-7 7 7 7" />,
     arrow: <><path d="M4 12h15M13 5l7 7-7 7" /></>,
     search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,

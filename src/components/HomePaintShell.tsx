@@ -6,7 +6,7 @@ import { homeContact } from "@/lib/homepage-content";
 import "@/app/products/home-paint-shell.css";
 
 export default function HomePaintShell({ children, activePage }: { children: ReactNode; activePage?: "about" | "quote" }) {
-  return <HomePaintCartProvider><div className="current-product-site">
+  return <HomePaintCartProvider><div className="current-product-site" data-page={activePage}>
     <a className="current-product-skip" href="#main">Skip to content</a>
     <div className="current-product-utility">
       <div className="current-product-utility-inner">

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import HomeSite from "@/components/HomeSite";
 import CatalogueView from "@/components/catalogue/CatalogueView";
 
 export const metadata: Metadata = {
-  title: "Our Paints | Ekotint Paints",
-  description: "Find your finish. Explore Ekotint Premium and Essentials Assez paints for interiors, exteriors, wood, metal and surface preparation.",
+  title: "All Products | Ekotint Paints",
+  description: "Explore Ekotint’s Premium and Assez paints, roof coatings and surface preparation products. Browse by surface, finish or series.",
 };
-export default function ProductsPage() { return <CatalogueView />; }
+export default function ProductsPage() {
+  return <HomeSite catalogue={<CatalogueView />} />;
+}

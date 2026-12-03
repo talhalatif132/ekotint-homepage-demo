@@ -1,5 +1,5 @@
-/* Only the current client-product pages use this shell. The older catalogue
-   prototype keeps its own navigation, dialogs and styles. */
+/* The current product detail pages use the order header and cart.
+   The legacy product prototypes retain their own navigation and dialogs. */
 .current-product-site {
   min-height: 100svh;
   background: #fff;
